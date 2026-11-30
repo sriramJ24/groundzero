@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* One page for the farm-call demo: a crop switch on top, each crop's own viewer below.
-   Corn = viewer/field3d, vineyard = viewer/vineyard. Potato is shown as "coming" until its pass is ready. */
+   Corn = viewer/field3d, vineyard = viewer/vineyard. Potato = viewer/potato, a simulated pass, labelled as such. */
 :root { --bg:#0f1411; --panel:#161d18; --panel-2:#1d2620; --fg:#e9ede6; --muted:#9aa79c; --line:#2b362e; --accent:#8fbf3c; color-scheme:dark;
   --display:"Newsreader", Georgia, serif; --ui:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#eef0ea; --panel:#fbfcf8; --panel-2:#f1f4ec; --fg:#1b231d; --muted:#5d6b60; --line:#d7ddd0; --accent:#4d7c0f; color-scheme:light; } }
@@ -40,7 +40,7 @@ iframe { position:absolute; inset:0; width:100%; height:100%; border:0; backgrou
   <div class="seg" role="tablist" aria-label="Crop">
     <button role="tab" data-crop="corn">Corn</button>
     <button role="tab" data-crop="vineyard">Vineyard</button>
-    <button role="tab" data-crop="potato">Potato <span class="soon">coming</span></button>
+    <button role="tab" data-crop="potato">Potato</button>
   </div>
   <div class="spacer"></div>
   <div class="src" id="src"></div>
@@ -50,7 +50,7 @@ iframe { position:absolute; inset:0; width:100%; height:100%; border:0; backgrou
 const CROPS = {
   corn: { src: 'field3d/index.html', note: 'Real photos · UAV3DCrop, CC BY 4.0' },
   vineyard: { src: 'vineyard/index.html', note: 'Real photos · University of Lincoln BLT, CC BY 4.0' },
-  potato: { note: '' },
+  potato: { src: 'potato/index.html', note: 'Simulated potato pass · Blender renders' },
 };
 const main = document.getElementById('main'), frames = {};
 let cur = null;
@@ -63,7 +63,7 @@ function show(crop, inner = '') {
   if (!frames[crop]) {
     let el;
     if (CROPS[crop].src) {
-      el = document.createElement('iframe'); el.title = crop === 'corn' ? 'Corn field in 3D' : 'Vineyard row in 3D';
+      el = document.createElement('iframe'); el.title = { corn: 'Corn field in 3D', vineyard: 'Vineyard row in 3D', potato: 'Simulated potato field in 3D' }[crop];
       el.allow = 'clipboard-write'; el.src = CROPS[crop].src + (inner ? '#' + inner : '');
     } else {
       el = document.createElement('div'); el.className = 'coming';
